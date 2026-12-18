@@ -21,7 +21,7 @@ export function HomePage({ projects }: HomePageProps) {
               <a href={href} class="block w-full hover:cursor-pointer">
                 <div class="w-full">
                   <div class="w-full relative overflow-hidden bg-gray-300">
-                    <div class="aspect-[2/1] transition ease-in-out duration-700 hover:scale-125 w-full">
+                    <div class="aspect-[7/4] transition ease-in-out duration-700 hover:scale-125 w-full">
                       <div
                         data-lottie-src={item.animationData}
                         class="w-full h-full"
