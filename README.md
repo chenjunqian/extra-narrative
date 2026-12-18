@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# EXTRA NARRATIVE — Cloudflare Workers (Hono + `cf` CLI)
 
-## Getting Started
+Portfolio website built with **Hono**, **Vite**, **Tailwind CSS v4**, and **lottie-web**, deployed to **Cloudflare Workers + Static Assets** using the **Cloudflare CLI (`cf`)**.
 
-First, run the development server:
+## Local Development
+
+Install dependencies locally with Bun:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Start the local Cloudflare Workers dev server (note: run `cf` directly so it executes on Node, not `bunx cf`):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cf dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+Typecheck and build:
 
-## Learn More
+```bash
+bun run typecheck
+cf build
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Updating Project Content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The content workflow remains unchanged under `public/project/`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+1. Add a new project directory under `public/project/detail/<nn>/` containing `project-detail.json`, `animationData.json`, and your images/videos.
+2. Add the project entry to `public/project/lottiejson/project-resource.json`.
+3. Rebuild and deploy:
 
-## Deploy on Vercel
+```bash
+cf deploy
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+> `vite.config.ts` bundles all `public/project/` JSON files at build time via `virtual:project-data` (with hot reload during `cf dev`), while images, videos, fonts, and `animationData.json` are served from Cloudflare Workers Static Assets at zero storage and request cost.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+## Cloudflare Analytics
+
+- **Workers Observability** (logs & invocation metrics) is enabled in `cloudflare.config.ts`.
+- **Cloudflare Web Analytics** beacon is integrated into `src/components/layout.tsx`. Set `CF_WEB_ANALYTICS_TOKEN` before deploying (or in a `.env` file / Cloudflare Worker environment variable):
+
+```bash
+CF_WEB_ANALYTICS_TOKEN=your-site-token cf deploy
+```
