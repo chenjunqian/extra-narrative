@@ -12,6 +12,9 @@ function mountLottie(container: HTMLElement) {
     loop: true,
     autoplay: true,
     path,
+    rendererSettings: {
+      preserveAspectRatio: "xMidYMid slice",
+    },
   });
 }
 
