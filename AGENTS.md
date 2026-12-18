@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-EXTRA NARRATIVE design studio portfolio (`nomad-nextjs`), built with **Hono** (`hono/jsx` SSR), **Vite 8**, **Tailwind CSS v4**, and **lottie-web**, deployed to **Cloudflare Workers + Workers Static Assets** using the **Cloudflare CLI (`cf`)**.
+EXTRA NARRATIVE design studio portfolio (`extra-narrative`), built with **Hono** (`hono/jsx` SSR), **Vite 8**, **Tailwind CSS v4**, and **lottie-web**, deployed to **Cloudflare Workers + Workers Static Assets** using the **Cloudflare CLI (`cf`)**.
 
 ## Commands & Runtime Rules
 
@@ -17,7 +17,7 @@ EXTRA NARRATIVE design studio portfolio (`nomad-nextjs`), built with **Hono** (`
 
 ## Architecture & Key Files
 
-- `cloudflare.config.ts` — Typed `defineConfig` from `cf/config` (`worker.name: "nomad-nextjs"`, observability logs enabled, `CF_WEB_ANALYTICS_TOKEN` via `bindings.text(...)`).
+- `cloudflare.config.ts` — Typed `defineConfig` from `cf/config` (`worker.name: "extra-narrative"`, observability logs enabled, `CF_WEB_ANALYTICS_TOKEN` via `bindings.text(...)`).
 - `vite.config.ts` — Configures `@cloudflare/vite-plugin`, `@tailwindcss/vite`, client entrypoints (`assets/styles.css`, `assets/lottie.js`), and `projectDataPlugin()` (`virtual:project-data`).
 - `src/index.tsx` — Hono router (`/`, `/info`, `/contact`, `/project/detail/:slug`, `notFound`) emitting `<!DOCTYPE html>` via `hono/html` and `Cache-Control: public, max-age=300, s-maxage=3600` on HTML responses.
 - `src/components/` — `layout.tsx` (HTML shell, `Noway` font, `CF_WEB_ANALYTICS_TOKEN` beacon), `header.tsx`, `footer.tsx`.
@@ -46,5 +46,5 @@ EXTRA NARRATIVE design studio portfolio (`nomad-nextjs`), built with **Hono** (`
 
 ## Git & CI/CD
 
-- **Branches & auto-deploy:** Cloudflare Workers Builds is connected to `chenjunqian/nomad-nextjs`. Pushes/merges to `main` build and deploy production (`npx cf build` + `npx cf deploy --prebuilt`); PRs and non-production branches build Preview deployments (`npx cf previews deploy`).
+- **Branches & auto-deploy:** Cloudflare Workers Builds is connected to `chenjunqian/extra-narrative`. Pushes/merges to `main` build and deploy production (`npx cf build` + `npx cf deploy --prebuilt`); PRs and non-production branches build Preview deployments (`npx cf previews deploy`).
 - **Ignored artifacts:** Never commit `.cloudflare/`, `dist/`, `node_modules/`, or `.env*`.

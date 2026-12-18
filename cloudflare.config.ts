@@ -3,7 +3,7 @@ import * as entrypoint from "./src/index.tsx" with { type: "cf-worker" };
 
 export default defineConfig({
   worker: {
-    name: "nomad-nextjs",
+    name: "extra-narrative",
     compatibilityDate: "2026-12-18",
     entrypoint,
     domains: ["extranarrative.work", "www.extranarrative.work"],
