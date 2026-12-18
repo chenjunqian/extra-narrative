@@ -6,6 +6,7 @@ export default defineConfig({
     name: "nomad-nextjs",
     compatibilityDate: "2026-12-18",
     entrypoint,
+    domains: ["extranarrative.work", "www.extranarrative.work"],
     assets: {
       htmlHandling: "auto-trailing-slash",
       notFoundHandling: "none",
